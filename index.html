@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمال Engener Mohammed | مطور مواقع</title>
+    <!-- ربط ملف التصميم -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">Engener Mohammed</div>
+        <a href="#order-form" class="btn btn-primary">اطلب موقعك الآن</a>
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section class="hero">
+        <h1>أحول أفكارك إلى مواقع إلكترونية احترافية</h1>
+        <p>تصفح نماذج من أعمالي السابقة في تصميم وتطوير المواقع والأنظمة، واختر ما يناسب مشروعك لبدء التنفيذ فوراً.</p>
+        <a href="#portfolio" class="btn btn-primary">تصفح الأعمال</a>
+    </section>
+
+    <!-- قسم الأعمال -->
+    <section id="portfolio" class="container">
+        <!-- أزرار الفلترة -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">الكل</button>
+            <button class="filter-btn" onclick="filterProjects('store', this)">متاجر إلكترونية</button>
+            <button class="filter-btn" onclick="filterProjects('company', this)">مواقع شركات</button>
+            <button class="filter-btn" onclick="filterProjects('system', this)">أنظمة إدارة</button>
+        </div>
+
+        <!-- هنا ستظهر المشاريع تلقائياً من الجافاسكريبت -->
+        <div class="projects-grid" id="projects-container"></div>
+    </section>
+
+    <!-- نموذج الطلب -->
+    <section id="order-form" class="container">
+        <div class="order-section">
+            <h2>اطلب موقعك الآن</h2>
+            <p>املأ البيانات وسيتم تحويلك مباشرة للواتساب لتأكيد التفاصيل</p>
+            
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>الاسم بالكامل</label>
+                    <input type="text" id="clientName" required placeholder="اكتب اسمك هنا...">
+                </div>
+
+                <div class="form-group">
+                    <label>نوع الموقع المطلوب</label>
+                    <select id="projectType">
+                        <option value="متجر إلكتروني">متجر إلكتروني</option>
+                        <option value="موقع شركة / تعريفي">موقع شركة / تعريفي</option>
+                        <option value="نظام إدارة (سيستم)">نظام إدارة (سيستم)</option>
+                        <option value="موقع مخصص">موقع مخصص بفكرة جديدة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>تفاصيل إضافية أو اسم موقع مشابه من المعرض</label>
+                    <textarea id="projectDetails" rows="4" placeholder="اكتب تفاصيل مشروعك هنا..."></textarea>
+                </div>
+
+                <button type="submit" class="btn submit-btn">إرسال الطلب عبر واتساب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026
+    </footer>
+
+    <!-- ربط ملف الجافاسكريبت -->
+    <script src="script.js"></script>
+</body>
+</html>
